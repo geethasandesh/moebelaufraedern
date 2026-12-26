@@ -1,69 +1,162 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/reveal";
+import { HomeHero } from "@/components/home-hero";
+import { SizeStory } from "@/components/size-story";
+import { products } from "@/data/products";
 
 export default function Home() {
+  const standard = products.filter((product) => product.category === "standard");
+  const modified = products.filter((product) => product.category === "modified");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="bg-white text-[#171713]">
+      <HomeHero />
+
+      <SizeStory />
+
+      <section className="bg-white px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="mx-auto max-w-[1440px]">
+          <Reveal className="grid gap-8 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p className="section-number">02 · The family</p>
+              <h2 className="mt-5 font-display text-5xl leading-[0.95] sm:text-7xl">
+                Four sizes.<br /><em>One system.</em>
+              </h2>
+            </div>
+            <p className="max-w-lg text-base leading-7 text-[#67655f] lg:justify-self-end">
+              The same durable shell, composed proportions and smooth mobility
+              across every size. Choose the footprint that works for your space.
+            </p>
+          </Reveal>
+          <div className="mt-16 divide-y divide-black/15 border-y border-black/15">
+            {standard.map((product, index) => (
+              <Reveal key={product.slug}>
+                <Link href={`/shop/${product.slug}`} className="group grid gap-6 py-8 md:grid-cols-[0.22fr_0.45fr_0.33fr] md:items-center md:py-10">
+                  <p className="text-xs uppercase tracking-[0.16em] text-[#77746d]">
+                    0{index + 1} / {product.size}
+                  </p>
+                  <div className="relative aspect-[16/10] overflow-hidden bg-white">
+                    <Image
+                      src={product.image}
+                      alt={`${product.name} wheeled box`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 45vw"
+                      className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="md:px-10">
+                    <h3 className="font-display text-3xl">{product.name}</h3>
+                    <p className="mt-3 text-sm leading-6 text-[#67655f]">
+                      {product.dimensions} · Sample ${product.price}
+                    </p>
+                    <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em]">
+                      See this size <ArrowRight size={15} />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="bg-white px-5 py-20 text-[#171713] sm:px-8 lg:px-12 lg:py-28">
+        <div className="mx-auto max-w-[1440px]">
+          <Reveal className="grid gap-10 lg:grid-cols-2">
+            <div>
+              <p className="section-number">03 · Choose your interior</p>
+              <h2 className="mt-5 max-w-xl font-display text-5xl leading-[0.95] sm:text-7xl">
+                Original,<br /><em>or made for you.</em>
+              </h2>
+            </div>
+            <p className="max-w-lg text-base leading-7 text-[#67655f] lg:justify-self-end">
+              Keep the original open shell, or choose a ready-made interior
+              with shelves, drawers or compartments. The exterior stays the same.
+            </p>
+          </Reveal>
+          <div className="mt-16 grid gap-px bg-black/15 md:grid-cols-2">
+            {[
+              ["Standard", "A clean, open shell for flexible storage.", "/shop"],
+              ["Modified", "A ready-made interior for immediate order.", "/shop"],
+            ].map(([title, copy, href], index) => (
+              <Reveal key={title} delay={index * 0.08} className="bg-white p-8 sm:p-12">
+                <p className="text-xs uppercase tracking-[0.16em] text-[#77746d]">0{index + 1}</p>
+                <h3 className="mt-20 font-display text-4xl">{title}</h3>
+                <p className="mt-4 max-w-md text-sm leading-6 text-[#67655f]">{copy}</p>
+                <Link href={href} className="mt-10 inline-flex items-center gap-3 border-b border-black/50 pb-2 text-xs uppercase tracking-[0.16em]">
+                  Explore {title} <ArrowRight size={15} />
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="bg-white px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="mx-auto max-w-[1440px]">
+          <Reveal className="grid gap-8 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p className="section-number">04 · Interior editions</p>
+              <h2 className="mt-5 font-display text-5xl leading-[0.95] sm:text-7xl">
+                The inside,<br /><em>considered.</em>
+              </h2>
+            </div>
+            <p className="max-w-lg text-base leading-7 text-[#67655f] lg:justify-self-end">
+              Each ready-made edition uses the same shell and a distinct
+              interior logic: shelf, drawer or divider.
+            </p>
+          </Reveal>
+          <div className="mt-16 grid gap-5 md:grid-cols-3">
+            {modified.slice(0, 3).map((product, index) => (
+              <Reveal key={product.slug} delay={index * 0.08}>
+                <Link href={`/shop/${product.slug}`} className="group block">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-white">
+                    <Image
+                      src={product.image}
+                      alt={`${product.name} interior edition`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute left-4 top-4 bg-white px-3 py-2 text-[10px] uppercase tracking-[0.16em]">
+                      Modified · {product.size}
+                    </span>
+                  </div>
+                  <div className="flex items-start justify-between gap-5 border-b border-black/15 py-5">
+                    <div>
+                      <h3 className="font-display text-2xl">{product.name}</h3>
+                      <p className="mt-2 text-sm text-[#77746d]">{product.features[0]}</p>
+                    </div>
+                    <ArrowRight className="mt-1 shrink-0 transition group-hover:translate-x-1" size={17} />
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-2 lg:items-end">
+          <Reveal>
+            <p className="section-number">05 · Custom program</p>
+            <h2 className="mt-5 max-w-2xl font-display text-5xl leading-[0.95] sm:text-7xl">
+              Build the inside.<br /><em>Keep the outside.</em>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="max-w-lg text-base leading-7 text-[#67655f]">
+              A 2D/3D playground is coming soon. It will let you compose
+              shelves, drawers and dividers around the objects you actually own.
+            </p>
+            <Link href="/customize" className="button-dark mt-8 inline-flex items-center gap-3">
+              Preview the program <ArrowRight size={16} />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+    </main>
   );
 }

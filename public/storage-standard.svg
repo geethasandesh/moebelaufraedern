@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">MOR wheeled storage box</title>
+  <desc id="desc">A premium charcoal wheeled storage box shown in a warm studio setting.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6e2da"/>
+      <stop offset="1" stop-color="#b9b4aa"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f504d"/>
+      <stop offset=".48" stop-color="#242523"/>
+      <stop offset="1" stop-color="#111210"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#292a27"/>
+      <stop offset="1" stop-color="#0d0e0d"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#71736e"/>
+      <stop offset="1" stop-color="#30312e"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1100" fill="url(#bg)"/>
+  <path d="M0 820L1600 610V1100H0Z" fill="#c9c4bb"/>
+  <ellipse cx="840" cy="885" rx="550" ry="92" fill="#5c594f" opacity=".22" filter="url(#shadow)"/>
+  <g>
+    <path d="M425 355L1105 305L1340 430L660 484Z" fill="url(#top)"/>
+    <path d="L660 484L1340 430L1340 810L660 875Z" fill="url(#side)"/>
+    <path d="L425 355L660 484L660 875L425 730Z" fill="#181917"/>
+    <path d="L660 484L1340 430L1340 810L660 875Z" fill="url(#front)"/>
+    <path d="M710 548L1290 501V730L710 781Z" fill="#1a1b19"/>
+    <path d="M710 548L1290 501" stroke="#777872" stroke-width="3" opacity=".42"/>
+    <path d="M710 781L1290 730" stroke="#090a09" stroke-width="5" opacity=".8"/>
+    <path d="M790 570L1210 535" stroke="#9a9b96" stroke-width="3" opacity=".45"/>
+    <rect x="902" y="633" width="205" height="18" rx="9" fill="#777873"/>
+    <path d="M450 370L655 499" stroke="#898b86" stroke-width="4" opacity=".35"/>
+  </g>
+  <g fill="#171816" stroke="#777873" stroke-width="5">
+    <circle cx="745" cy="874" r="48"/>
+    <circle cx="1245" cy="815" r="48"/>
+  </g>
+  <g fill="#3d3e3b" stroke="#a9aaa5" stroke-width="3">
+    <circle cx="745" cy="874" r="22"/>
+    <circle cx="1245" cy="815" r="22"/>
+  </g>
+  <path d="M650 850L650 900M1260 790L1260 840" stroke="#777873" stroke-width="18" stroke-linecap="round"/>
+  <g opacity=".55" fill="#d8d4cc">
+    <rect x="120" y="145" width="320" height="12"/>
+    <rect x="120" y="174" width="220" height="8"/>
+  </g>
+</svg>
